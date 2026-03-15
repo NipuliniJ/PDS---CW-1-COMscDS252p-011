@@ -1,0 +1,59 @@
+data<-read.csv("table_data.csv")
+head(data)
+str(data)
+nrow(data)
+
+#02
+
+#(a)
+#H0 : mu=30
+#H1 : mu not equal to 30
+
+t.test(data$X1, mu=30)
+
+#(b) Pearson Correlation Test
+cor.test(data$X3, data$X4)
+
+#(c)
+t(table(data$X8)
+prop.test(sum(data$X8),length(data$X8),p=0.5, alternative = 'greater')
+
+#(d)
+anova_result<-aov(X3~factor(X5),data=data)
+summary(anova_result)
+
+#(e)
+t.test(X3~X6, data=data)
+
+
+#03
+
+#1.
+cor.test(data$X1, data$X3)
+
+#2.
+cor.test(data$X1, data$X4)
+
+#3. 
+anova<- aov(X4~factor(X5),data=data)
+summary(anova)
+
+#4.
+t.test(X4~X6, data = data)
+
+#5.
+t.test(X4~X8, data=data)
+
+
+#04
+
+model1<- lm(X4~X3, data = data)
+summary(model1)
+
+#05
+
+full_model <- lm(X4~X1 + X3 + X5 + X6+ X7 +X8, data = data )
+summary(full_model)
+
+step_model<- step(full_model, direction = "backward")
+summary(step_model)
